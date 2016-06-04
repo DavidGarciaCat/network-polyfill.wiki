@@ -45,8 +45,8 @@ $dnsbl->parseADnsRecords('google.com');
 // ...
 $dnsbl->parseMxDnsRecords('google.com');
 
-// We can check all IPv4 A DNS records and all included domains for the given domain:
-// google.com => TXT DNS => v=spf1 include:_spf.google.com ~all => include:_spf.google.com => [
+// We can check all IPv4 A DNS records and included domains for the given domain:
+// google.com => TXT DNS => v=spf1 include:_spf.google.com ~all => [
 //     include:_netblocks.google.com => [
 //         ip4:64.18.0.0/20
 //         ip4:64.233.160.0/19
@@ -90,7 +90,7 @@ Once we have added all expected domains and IP addresses, we can launch the blac
 $dnsbl->runBlacklistChecks();
 ```
 
-When the process finishes we can get all check records calling this method:
+When the process finishes we can get all checked records calling this method:
 
 ```
 // This method will return an associative array like this one:
